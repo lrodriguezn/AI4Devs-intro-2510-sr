@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse String App</title>
+    <style>
+        /* Estilos generales y reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Contenedor principal */
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* Encabezado */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        /* Sección de entrada */
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        .input-section label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .input-section textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-section textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .char-count {
+            font-size: 0.75rem;
+            color: #a0aec0;
+            margin-top: 5px;
+        }
+
+        /* Botones de acción */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .button-group button {
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #reverseBtn {
+            flex: 1;
+            background-color: #667eea;
+            color: white;
+        }
+
+        #reverseBtn:hover {
+            background-color: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        #clearBtn {
+            background-color: #cbd5e0;
+            color: white;
+        }
+
+        #clearBtn:hover {
+            background-color: #a0aec0;
+        }
+
+        /* Sección de resultado */
+        .result-section {
+            display: none;
+            background-color: #f7fafc;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .result-section.active {
+            display: block;
+        }
+
+        .result-section label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .result-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e0;
+            min-height: 100px;
+            word-break: break-word;
+            margin-bottom: 12px;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        #copyBtn {
+            width: 100%;
+            padding: 12px 20px;
+            background-color: #48bb78;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #copyBtn:hover {
+            background-color: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 187, 120, 0.3);
+        }
+
+        #copyBtn.copied {
+            background-color: #38a169;
+        }
+
+        /* Información y características */
+        .info-box {
+            background-color: #e6fffa;
+            border: 1px solid #81e6d9;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        .info-box .title {
+            font-weight: 600;
+            color: #0f766e;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            color: #0d7377;
+            font-size: 0.85rem;
+        }
+
+        .info-box li {
+            margin-bottom: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .button-group {
+                flex-wrap: wrap;
+            }
+
+            #reverseBtn {
+                flex: 1 1 100%;
+            }
+
+            #clearBtn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <div class="header">
+            <h1>🔄 Reverse String App</h1>
+            <p>Invierte tu texto de forma instantánea</p>
+        </div>
+
+        <!-- Campo de entrada -->
+        <div class="input-section">
+            <label for="inputText">Texto de entrada</label>
+            <textarea 
+                id="inputText" 
+                placeholder="Escribe aquí el texto que deseas invertir...">
+            </textarea>
+            <div class="char-count">Caracteres: <span id="charCount">0</span></div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="button-group">
+            <button id="reverseBtn">↻ Invertir</button>
+            <button id="clearBtn">🗑️ Limpiar</button>
+        </div>
+
+        <!-- Sección de resultado -->
+        <div class="result-section" id="resultSection">
+            <label for="reversedText">Texto invertido</label>
+            <div class="result-box" id="reversedText"></div>
+            <button id="copyBtn">📋 Copiar resultado</button>
+        </div>
+
+        <!-- Información y características -->
+        <div class="info-box">
+            <div class="title">💡 Características:</div>
+            <ul>
+                <li>✓ Maneja espacios, mayúsculas y minúsculas</li>
+                <li>✓ Soporta tildes y caracteres especiales</li>
+                <li>✓ Presiona Enter para invertir rápidamente</li>
+                <li>✓ Copia el resultado con un clic</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Script externo -->
+    <script src="script.js"></script>
+</body>
+</html>
